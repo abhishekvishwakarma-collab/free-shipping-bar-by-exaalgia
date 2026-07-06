@@ -1,0 +1,81 @@
+{{ 'free-shipping-bar.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'free-shipping-bar.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="fsb-block-shell"
+  data-kind="inline"
+  data-id="{{ block.id }}"
+  data-currency="{{ localization.country.currency.iso_code | default: cart.currency.iso_code | default: 'USD' }}"
+  data-message-template="{{ block.settings.message_template | escape }}"
+  data-success-message="{{ block.settings.success_message | escape }}"
+  data-subtext-template="{{ block.settings.subtext_template | escape }}"
+  data-success-subtext="{{ block.settings.success_subtext | escape }}"
+  data-goal-amount="{{ block.settings.goal_amount }}"
+  data-background-color="{{ block.settings.background_color }}"
+  data-text-color="{{ block.settings.text_color }}"
+  data-accent-color="{{ block.settings.accent_color }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="fsb-inline-placeholder">Free shipping bar preview</div>
+</div>
+
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message_template",
+      "label": "Progress message",
+      "default": "You're {remaining_amount} away from Free Shipping!"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Unlocked message",
+      "default": "Free shipping unlocked!"
+    },
+    {
+      "type": "text",
+      "id": "subtext_template",
+      "label": "Progress subtext",
+      "default": "Add {remaining_amount} more to unlock free shipping."
+    },
+    {
+      "type": "text",
+      "id": "success_subtext",
+      "label": "Unlocked subtext",
+      "default": "Your order now qualifies for free shipping."
+    },
+    {
+      "type": "range",
+      "id": "goal_amount",
+      "min": 10,
+      "max": 500,
+      "step": 5,
+      "unit": "$",
+      "label": "Goal amount",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#6D28D9"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ]
+}
+{% endschema %}

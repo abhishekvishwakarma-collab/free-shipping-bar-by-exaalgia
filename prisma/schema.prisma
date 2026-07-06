@@ -3,6 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  engineType = "binary"
 }
 
 // Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
@@ -31,4 +32,31 @@ model Session {
   emailVerified Boolean?  @default(false)
   refreshToken        String?
   refreshTokenExpires DateTime?
+}
+
+model FreeShippingSettings {
+  id                String   @id @default(cuid())
+  shop              String   @unique
+  enabled           Boolean  @default(true)
+
+  enableCartPage    Boolean  @default(true)
+  enableCartDrawer  Boolean  @default(true)
+  enableTopBar      Boolean  @default(false)
+  enableProductPage Boolean  @default(false)
+  cartPagePosition  String   @default("above_checkout")
+
+  goalAmount        Float    @default(50)
+  currency          String   @default("USD")
+  progressMessage   String   @default("Spend {remaining_amount} more to unlock free shipping")
+  unlockedMessage   String   @default("Free shipping unlocked!")
+
+  backgroundColor   String   @default("#FFFFFF")
+  accentColor       String   @default("#6D28D9")
+  textColor         String   @default("#111827")
+  fontSize          String   @default("14px")
+  fontFamily        String   @default("Inter")
+  borderRadius      String   @default("16px")
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }

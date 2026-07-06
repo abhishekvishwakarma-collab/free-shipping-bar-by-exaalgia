@@ -1,0 +1,156 @@
+{{ 'free-shipping-bar.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'free-shipping-bar.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="fsb-config"
+  data-kind="embed"
+  data-id="{{ block.id }}"
+  data-settings-url="/apps/free-shipping-bar-by-evm?shop={{ shop.permanent_domain | url_encode }}"
+  data-currency="{{ localization.country.currency.iso_code | default: cart.currency.iso_code | default: 'USD' }}"
+  data-message-template="{{ block.settings.message_template | escape }}"
+  data-success-message="{{ block.settings.success_message | escape }}"
+  data-subtext-template="{{ block.settings.subtext_template | escape }}"
+  data-success-subtext="{{ block.settings.success_subtext | escape }}"
+  data-goal-amount="{{ block.settings.goal_amount }}"
+  data-background-color="{{ block.settings.background_color }}"
+  data-text-color="{{ block.settings.text_color }}"
+  data-accent-color="{{ block.settings.accent_color }}"
+  data-cart-page-position="{{ block.settings.cart_page_position }}"
+  data-border-radius="{{ block.settings.border_radius }}"
+  data-top-bar="{{ block.settings.enable_top_bar }}"
+  data-product-page="{{ block.settings.enable_product_page }}"
+  data-cart-page="{{ block.settings.enable_cart_page }}"
+  data-cart-drawer="{{ block.settings.enable_cart_drawer }}"
+  {{ block.shopify_attributes }}
+></div>
+
+{% schema %}
+{
+  "name": "Free shipping bar embed",
+  "target": "body",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Placements"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_top_bar",
+      "label": "Top bar",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_product_page",
+      "label": "Product page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_page",
+      "label": "Cart page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_drawer",
+      "label": "Cart drawer",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "cart_page_position",
+      "label": "Cart page position",
+      "default": "above_checkout",
+      "options": [
+        {
+          "value": "above_summary",
+          "label": "Above Cart Summary"
+        },
+        {
+          "value": "inside_summary",
+          "label": "Inside Cart Summary"
+        },
+        {
+          "value": "above_checkout",
+          "label": "Above Checkout Button"
+        },
+        {
+          "value": "below_checkout",
+          "label": "Below Checkout Button"
+        },
+        {
+          "value": "below_cart_title",
+          "label": "Full Width Below Cart Title"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Messaging"
+    },
+    {
+      "type": "text",
+      "id": "message_template",
+      "label": "Progress message",
+      "default": "Spend {remaining_amount} more to unlock free shipping"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Unlocked message",
+      "default": "Free shipping unlocked!"
+    },
+    {
+      "type": "text",
+      "id": "subtext_template",
+      "label": "Progress subtext",
+      "default": "Add {remaining_amount} more to unlock free shipping."
+    },
+    {
+      "type": "text",
+      "id": "success_subtext",
+      "label": "Unlocked subtext",
+      "default": "Your order now qualifies for free shipping."
+    },
+    {
+      "type": "range",
+      "id": "goal_amount",
+      "min": 10,
+      "max": 500,
+      "step": 5,
+      "unit": "$",
+      "label": "Goal amount",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111827"
+    },
+    {
+      "type": "text",
+      "id": "border_radius",
+      "label": "Border radius",
+      "default": "16px"
+    }
+  ]
+}
+{% endschema %}

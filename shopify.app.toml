@@ -8,31 +8,7 @@ handle = "free-shipping-bar-by-evm"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products,write_metaobjects,write_metaobject_definitions"
-
-[product.metafields.app.demo_info]
-type = "single_line_text_field"
-name = "Demo Source Info"
-description = "Tracks products created by the Shopify app template for development"
-
-  [product.metafields.app.demo_info.access]
-  admin = "merchant_read_write"
-
-[metaobjects.app.example]
-name = "Example"
-description = "An example metaobject definition created by this template"
-
-  [metaobjects.app.example.access]
-  admin = "merchant_read_write"
-
-[metaobjects.app.example.fields.title]
-name = "Title"
-type = "single_line_text_field"
-required = true
-
-[metaobjects.app.example.fields.description]
-name = "Description"
-type = "multi_line_text_field"
+scopes = ""
 
 [webhooks]
 api_version = "2023-04"
@@ -52,12 +28,17 @@ api_version = "2023-04"
 [pos]
 embedded = false
 
+[app_proxy]
+url = "https://shippingapp.expertvillagemedia.com/api/free-shipping-settings"
+prefix = "apps"
+subpath = "free-shipping-bar-by-evm"
+
 [app_preferences]
-url = "https://shippingapp.expertvillagemedia.com/"
+url = "https://shippingapp.expertvillagemedia.com/app"
 
 [auth]
 redirect_urls = [ "https://shippingapp.expertvillagemedia.com/" ]
 
 [build]
 include_config_on_deploy = false
-automatically_update_urls_on_dev = false
+automatically_update_urls_on_dev = true
